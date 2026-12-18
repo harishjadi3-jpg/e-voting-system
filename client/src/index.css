@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+  body {
+    @apply text-text font-sans antialiased;
+    background-color: #070E24;
+    background-image:
+      radial-gradient(ellipse 80% 55% at 75% 28%, rgba(29, 78, 216, 0.28), transparent 65%),
+      radial-gradient(ellipse 65% 50% at 15% 15%, rgba(14, 165, 233, 0.16), transparent 60%),
+      linear-gradient(180deg, #060B1E 0%, #091332 55%, #060B1E 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-white;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-sky-400;
+  }
+}
+
+@layer components {
+  .card {
+    background: linear-gradient(165deg, rgba(16, 29, 64, 0.92) 0%, rgba(11, 20, 46, 0.96) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    box-shadow: 0 18px 40px -15px rgba(2, 6, 23, 0.75);
+    @apply rounded-2xl backdrop-blur-md;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-lg shadow-sky-500/25;
+    background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    @apply btn border border-sky-400/30 bg-sky-500/10 text-sky-300 hover:border-sky-400/60 hover:bg-sky-500/20 hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-white/5 hover:text-white;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-500;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-700/80 bg-[#081029]/90 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/20;
+  }
+  .input option {
+    background-color: #0B1430;
+    color: #F8FAFC;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-200;
+  }
+  .th {
+    @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .td {
+    @apply px-3 py-3 text-sm text-slate-200;
+  }
+}
+
+/* The one signature moment: the ink stamp landing on a chosen candidate */
+@keyframes stamp-in {
+  0%   { transform: scale(1.7) rotate(-14deg); opacity: 0; }
+  60%  { transform: scale(0.94) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.stamp-in { animation: stamp-in 380ms cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in { animation: none; transform: rotate(-6deg); }
+  * { scroll-behavior: auto !important; }
+}
