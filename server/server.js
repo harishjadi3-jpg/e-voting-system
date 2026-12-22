@@ -26,10 +26,19 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors({
-    origin: (origin, cb) => (!origin || env.CLIENT_URLS.includes(origin) ? cb(null, true) : cb(new HttpError(403, 'Origin not allowed by CORS', 'CORS_BLOCKED'))),
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Voting-Token'],
-  }));
+  origin: (origin, cb) => {
+    const allowedOrigins = env.CLIENT_URLS;
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      return cb(null, true);
+    }
+
+    return cb(new HttpError(403, 'Origin not allowed by CORS', 'CORS_BLOCKED'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Voting-Token'],
+  credentials: true
+}));
   app.use('/api/face', express.json({ limit: '8mb' }));
   app.use(express.json({ limit: '100kb' }));
   app.use(sanitizeInput);
